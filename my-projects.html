@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>New Projects | Gihan Chathuranga</title>
+
+    <link
+      rel="shortcut icon"
+      href="./assets/images/logo.ico"
+      type="image/x-icon"
+    />
+    <link rel="stylesheet" href="./assets/css/style.css" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* Additions only: everything else comes from style.css */
+      a.navbar-link {
+        display: block;
+      }
+
+      .project-open {
+        display: block;
+        width: 100%;
+        padding: 0;
+        background: none;
+        border: 0;
+        font: inherit;
+        text-align: left;
+        cursor: zoom-in;
+      }
+      .project-open .project-img {
+        display: block;
+      }
+      .project-open .project-title,
+      .project-open .project-category {
+        display: block;
+      }
+
+      .photo-count {
+        position: absolute;
+        right: 10px;
+        bottom: 10px;
+        z-index: 2;
+        padding: 3px 10px;
+        border-radius: 8px;
+        background: rgba(0, 0, 0, 0.7);
+        color: #fff;
+        font-size: 12px;
+      }
+
+      .lightbox {
+        width: min(94vw, 960px);
+        max-width: none;
+        max-height: 94vh;
+        margin: auto;
+        padding: 16px;
+        background: var(--eerie-black-2, #1e1e1f);
+        color: var(--white-2, #fafafa);
+        border: 1px solid var(--jet, #383838);
+        border-radius: 16px;
+      }
+      .lightbox::backdrop {
+        background: rgba(0, 0, 0, 0.85);
+      }
+
+      .lightbox-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+
+      .lightbox-stage {
+        position: relative;
+      }
+      .lightbox-stage img {
+        display: block;
+        width: 100%;
+        height: min(70vh, 600px);
+        object-fit: contain;
+      }
+
+      .lightbox button {
+        border: 0;
+        cursor: pointer;
+        background: rgba(0, 0, 0, 0.65);
+        color: var(--orange-yellow-crayola, #ffdb70);
+        border-radius: 10px;
+        font-size: 24px;
+        line-height: 1;
+        width: 42px;
+        height: 42px;
+        flex-shrink: 0;
+      }
+      .lightbox .slide-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+      }
+      .slide-prev {
+        left: 8px;
+      }
+      .slide-next {
+        right: 8px;
+      }
+      .lightbox [hidden] {
+        display: none;
+      }
+
+      .lightbox-counter {
+        margin-top: 10px;
+        text-align: center;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <main>
+      <!-- #SIDEBAR -->
+      <aside class="sidebar" data-sidebar>
+        <div class="sidebar-info">
+          <figure class="avatar-box">
+            <img
+              src="./assets/images/my-avatar.png"
+              alt="Gihan Chathuranga"
+              width="80"
+            />
+          </figure>
+
+          <div class="info-content">
+            <h1 class="name" title="Gihan Chathuranga">Gihan Chathuranga</h1>
+            <p class="title">Network Administrator</p>
+          </div>
+
+          <button class="info_more-btn" data-sidebar-btn>
+            <span>Show Contacts</span>
+            <ion-icon name="chevron-down"></ion-icon>
+          </button>
+        </div>
+
+        <div class="sidebar-info_more">
+          <div class="separator"></div>
+
+          <ul class="contacts-list">
+            <li class="contact-item">
+              <div class="icon-box">
+                <ion-icon name="mail-outline"></ion-icon>
+              </div>
+              <div class="contact-info">
+                <p class="contact-title">Email</p>
+                <a
+                  href="https://mail.google.com/mail/?view=cm&fs=1&to=gihangunathilakavck@gmail.com"
+                  class="contact-link"
+                  >gihan...@gmail.com</a
+                >
+              </div>
+            </li>
+            <li class="contact-item">
+              <div class="icon-box">
+                <ion-icon name="phone-portrait-outline"></ion-icon>
+              </div>
+              <div class="contact-info">
+                <p class="contact-title">Phone</p>
+                <a href="tel:+94772682666" class="contact-link"
+                  >+94 77 268 2666</a
+                >
+              </div>
+            </li>
+            <li class="contact-item">
+              <div class="icon-box">
+                <ion-icon name="calendar-outline"></ion-icon>
+              </div>
+              <div class="contact-info">
+                <p class="contact-title">Birthday</p>
+                <time datetime="2000-08-15">Aug 15, 2000</time>
+              </div>
+            </li>
+            <li class="contact-item">
+              <div class="icon-box">
+                <ion-icon name="location-outline"></ion-icon>
+              </div>
+              <div class="contact-info">
+                <p class="contact-title">Location</p>
+                <address>Colombo, Sri Lanka</address>
+              </div>
+            </li>
+          </ul>
+
+          <div class="separator"></div>
+
+          <ul class="social-list">
+            <li class="social-item">
+              <a
+                href="https://www.linkedin.com/in/gihan-chathuranga-gunathilaka/"
+                class="social-link"
+                ><ion-icon name="logo-linkedin"></ion-icon
+              ></a>
+            </li>
+            <li class="social-item">
+              <a href="https://github.com/Chathuwa-67" class="social-link"
+                ><ion-icon name="logo-github"></ion-icon
+              ></a>
+            </li>
+            <li class="social-item">
+              <a href="https://www.fiverr.com/tech_boy_lk" class="social-link">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="-2 -2 24 17"
+                >
+                  <g fill="currentColor">
+                    <path
+                      d="M13.427 13.148v-5h-5v-.312c0-.517.42-.938.938-.938h.937V5.023h-.937a2.816 2.816 0 0 0-2.813 2.813v.312h-1.25v1.875h1.25v3.125h-1.25v1.875h4.375v-1.875h-1.25v-3.125h3.143v3.125h-1.268v1.875h4.375v-1.875z"
+                    />
+                    <circle cx="12.402" cy="5.971" r="1.001" />
+                    <path
+                      d="M4 2a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zm0-2h12a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4"
+                    />
+                  </g>
+                </svg>
+              </a>
+            </li>
+            <li class="social-item">
+              <a
+                href="https://www.instagram.com/gihan_chathuwa/"
+                class="social-link"
+                ><ion-icon name="logo-instagram"></ion-icon
+              ></a>
+            </li>
+          </ul>
+        </div>
+      </aside>
+
+      <!-- #main-content -->
+      <div class="main-content">
+        <nav class="navbar">
+          <ul class="navbar-list">
+            <li class="navbar-item">
+              <a class="navbar-link" href="index.html#about">About</a>
+            </li>
+            <li class="navbar-item">
+              <a class="navbar-link" href="index.html#resume">Resume</a>
+            </li>
+            <li class="navbar-item">
+              <a class="navbar-link" href="index.html#portfolio">Portfolio</a>
+            </li>
+            <li class="navbar-item">
+              <a class="navbar-link active" href="my-projects.html">Projects</a>
+            </li>
+            <li class="navbar-item">
+              <a class="navbar-link" href="index.html#certifications"
+                >Certifications</a
+              >
+            </li>
+          </ul>
+        </nav>
+
+        <article class="portfolio active" data-page="projects">
+          <header>
+            <h2 class="h2 article-title">New Projects</h2>
+          </header>
+
+          <section class="projects">
+            <ul class="project-list">
+              <li class="project-item active">
+                <button
+                  type="button"
+                  class="project-open"
+                  data-title="Centralized User Management System Using Active Directory"
+                  data-images="./assets/images/NewProjects/ad1.png"
+                >
+                  <span class="project-img">
+                    <span class="project-item-icon-box"
+                      ><ion-icon name="eye-outline"></ion-icon
+                    ></span>
+                    <img
+                      src="./assets/images/NewProjects/ad1.png"
+                      alt="Active Directory user management"
+                      loading="lazy"
+                    />
+                  </span>
+                  <span class="project-title"
+                    >Centralized User Management System Using Active
+                    Directory</span
+                  >
+                  <span class="project-category">Networking</span>
+                </button>
+              </li>
+
+              <li class="project-item active">
+                <button
+                  type="button"
+                  class="project-open"
+                  data-title="RFID-Based Attendance Management System"
+                  data-images="./assets/images/NewProjects/rfid-1.jpeg, ./assets/images/NewProjects/rfid-2.jpeg, ./assets/images/NewProjects/rfid-3.jpeg"
+                >
+                  <span class="project-img">
+                    <span class="project-item-icon-box"
+                      ><ion-icon name="eye-outline"></ion-icon
+                    ></span>
+                    <img
+                      src="./assets/images/NewProjects/rfid-1.jpeg"
+                      alt="RFID attendance system"
+                      loading="lazy"
+                    />
+                    <span class="photo-count">3 photos</span>
+                  </span>
+                  <span class="project-title"
+                    >RFID-Based Attendance Management System</span
+                  >
+                  <span class="project-category">IoT Related</span>
+                </button>
+              </li>
+
+              <li class="project-item active">
+                <button
+                  type="button"
+                  class="project-open"
+                  data-title="Firewall and Network Security Implementation Using pfSense"
+                  data-images="./assets/images/NewProjects/pf.webp"
+                >
+                  <span class="project-img">
+                    <span class="project-item-icon-box"
+                      ><ion-icon name="eye-outline"></ion-icon
+                    ></span>
+                    <img
+                      src="./assets/images/NewProjects/pf.webp"
+                      alt="pfSense firewall implementation"
+                      loading="lazy"
+                    />
+                  </span>
+                  <span class="project-title"
+                    >Firewall and Network Security Implementation Using
+                    pfSense</span
+                  >
+                  <span class="project-category">Network Security</span>
+                </button>
+              </li>
+
+              <li class="project-item active">
+                <button
+                  type="button"
+                  class="project-open"
+                  data-title="Intern Management System – Sri Lanka Medical Council"
+                  data-images="./assets/images/NewProjects/intern-1.png"
+                >
+                  <span class="project-img">
+                    <span class="project-item-icon-box"
+                      ><ion-icon name="eye-outline"></ion-icon
+                    ></span>
+                    <img
+                      src="./assets/images/NewProjects/intern-1.png"
+                      alt="Intern Management System"
+                      loading="lazy"
+                    />
+                  </span>
+                  <span class="project-title"
+                    >Intern Management System – Sri Lanka Medical Council</span
+                  >
+                  <span class="project-category">Web Development</span>
+                </button>
+              </li>
+
+              <li class="project-item active">
+                <button
+                  type="button"
+                  class="project-open"
+                  data-title="iEXPO V6.0 – IoT Exhibition 2026"
+                  data-images="./assets/images/NewProjects/iexpo-1.jpeg, ./assets/images/NewProjects/iexpo-2.jpeg"
+                >
+                  <span class="project-img">
+                    <span class="project-item-icon-box"
+                      ><ion-icon name="eye-outline"></ion-icon
+                    ></span>
+                    <img
+                      src="./assets/images/NewProjects/iexpo-1.jpeg"
+                      alt="iEXPO V6.0 IoT Exhibition"
+                      loading="lazy"
+                    />
+                    <span class="photo-count">2 photos</span>
+                  </span>
+                  <span class="project-title"
+                    >iEXPO V6.0 – IoT Exhibition 2026</span
+                  >
+                  <span class="project-category">IoT Exhibition</span>
+                </button>
+              </li>
+            </ul>
+          </section>
+        </article>
+      </div>
+    </main>
+
+    <!-- #LIGHTBOX -->
+    <dialog class="lightbox" aria-labelledby="lightbox-title">
+      <div class="lightbox-head">
+        <h3 class="h3" id="lightbox-title"></h3>
+        <button type="button" class="lightbox-close" aria-label="Close">
+          &times;
+        </button>
+      </div>
+      <div class="lightbox-stage">
+        <img src="" alt="" />
+        <button
+          type="button"
+          class="slide-btn slide-prev"
+          aria-label="Previous picture"
+        >
+          &#8249;
+        </button>
+        <button
+          type="button"
+          class="slide-btn slide-next"
+          aria-label="Next picture"
+        >
+          &#8250;
+        </button>
+      </div>
+      <p class="lightbox-counter" aria-live="polite"></p>
+    </dialog>
+
+    <script>
+      // Sidebar "Show Contacts" (script.js is not loaded, as it expects index.html elements)
+      const sidebar = document.querySelector("[data-sidebar]");
+      document
+        .querySelector("[data-sidebar-btn]")
+        .addEventListener("click", () => sidebar.classList.toggle("active"));
+
+      const box = document.querySelector(".lightbox");
+      const boxImg = box.querySelector("img");
+      const boxTitle = box.querySelector("#lightbox-title");
+      const counter = box.querySelector(".lightbox-counter");
+      const prev = box.querySelector(".slide-prev");
+      const next = box.querySelector(".slide-next");
+      let images = [];
+      let index = 0;
+      let title = "";
+
+      function show(i) {
+        index = (i + images.length) % images.length; // wraps around
+        boxImg.src = images[index];
+        boxImg.alt = `${title} - picture ${index + 1}`;
+        counter.textContent =
+          images.length > 1 ? `${index + 1} / ${images.length}` : "";
+      }
+
+      document.querySelectorAll(".project-open").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          images = btn.dataset.images.split(",").map((s) => s.trim());
+          title = btn.dataset.title;
+          boxTitle.textContent = title;
+          prev.hidden = next.hidden = images.length < 2;
+          show(0);
+          box.showModal();
+        });
+      });
+
+      prev.addEventListener("click", () => show(index - 1));
+      next.addEventListener("click", () => show(index + 1));
+      box
+        .querySelector(".lightbox-close")
+        .addEventListener("click", () => box.close());
+
+      // Click on the dark background closes it (Esc also works)
+      box.addEventListener("click", (e) => {
+        if (e.target !== box) return;
+        const r = box.getBoundingClientRect();
+        const outside =
+          e.clientX < r.left ||
+          e.clientX > r.right ||
+          e.clientY < r.top ||
+          e.clientY > r.bottom;
+        if (outside) box.close();
+      });
+
+      box.addEventListener("keydown", (e) => {
+        if (images.length < 2) return;
+        if (e.key === "ArrowLeft") show(index - 1);
+        if (e.key === "ArrowRight") show(index + 1);
+      });
+
+      // Swipe on phones
+      let startX = 0;
+      boxImg.addEventListener(
+        "touchstart",
+        (e) => (startX = e.touches[0].clientX),
+        { passive: true },
+      );
+      boxImg.addEventListener("touchend", (e) => {
+        const moved = e.changedTouches[0].clientX - startX;
+        if (images.length > 1 && Math.abs(moved) > 50)
+          show(index + (moved < 0 ? 1 : -1));
+      });
+    </script>
+
+    <script
+      type="module"
+      src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"
+    ></script>
+    <script
+      nomodule
+      src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"
+    ></script>
+  </body>
+</html>
